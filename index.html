@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,9 +9,35 @@
 <title>Operations Hub | Quick Access</title>
 
 <style>
+
+/* ========================================
+   THEME CONFIGURATION
+======================================== */
+
+/* DEFAULT DARK THEME */
+
 :root {
+  color-scheme: dark;
+
+  --bg: #0b1120;
+  --surface: #151f32;
+  --surface-hover: #1d2a41;
+  --text: #e8edf7;
+  --muted: #94a3b8;
+  --border: #29364c;
+  --primary: #9b93ff;
+  --primary-light: #29264d;
+  --shadow: 0 4px 18px rgba(0,0,0,.20);
+}
+
+/* LIGHT THEME */
+
+[data-theme="light"] {
+  color-scheme: light;
+
   --bg: #f4f6fa;
   --surface: #ffffff;
+  --surface-hover: #f5f6ff;
   --text: #172033;
   --muted: #718096;
   --border: #e5e9f0;
@@ -19,16 +46,10 @@
   --shadow: 0 4px 18px rgba(20,30,60,.05);
 }
 
-[data-theme="dark"] {
-  --bg: #101827;
-  --surface: #1b2738;
-  --text: #edf2fa;
-  --muted: #a0aec0;
-  --border: #344155;
-  --primary: #9992ff;
-  --primary-light: #302d51;
-  --shadow: 0 4px 18px rgba(0,0,0,.15);
-}
+
+/* ========================================
+   GLOBAL STYLES
+======================================== */
 
 * {
   box-sizing: border-box;
@@ -39,10 +60,11 @@ body {
   font-family: Inter, "Segoe UI", Arial, sans-serif;
   background: var(--bg);
   color: var(--text);
-  transition: background .2s, color .2s;
+  transition: background .25s, color .25s;
 }
 
-button, input {
+button,
+input {
   font: inherit;
 }
 
@@ -50,26 +72,35 @@ button {
   cursor: pointer;
 }
 
-/* MAIN CONTAINER */
-
 .container {
   max-width: 1200px;
   margin: auto;
   padding: 25px 24px 40px;
 }
 
-/* HEADER */
+
+/* ========================================
+   HEADER
+======================================== */
 
 .header {
-  background: linear-gradient(115deg,#172554,#3730a3,#6654df);
+  background: linear-gradient(
+    115deg,
+    #172554,
+    #3730a3,
+    #6654df
+  );
+
   color: white;
   border-radius: 16px;
   padding: 25px 28px;
+
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 20px;
-  box-shadow: 0 10px 28px rgba(49,46,129,.16);
+
+  box-shadow: 0 10px 28px rgba(49,46,129,.20);
 }
 
 .brand {
@@ -81,11 +112,14 @@ button {
 .logo {
   width: 48px;
   height: 48px;
+
   background: rgba(255,255,255,.17);
   border: 1px solid rgba(255,255,255,.25);
   border-radius: 13px;
+
   display: grid;
   place-items: center;
+
   font-size: 25px;
   flex-shrink: 0;
 }
@@ -94,6 +128,7 @@ button {
   margin: 0;
   font-size: 23px;
   font-weight: 750;
+  letter-spacing: .2px;
 }
 
 .header p {
@@ -111,16 +146,24 @@ button {
   border: 1px solid rgba(255,255,255,.25);
   color: white;
   background: rgba(255,255,255,.12);
-  padding: 10px 14px;
+
+  padding: 10px 15px;
   border-radius: 9px;
+
   font-size: 13px;
+  font-weight: 600;
+
+  transition: .2s;
 }
 
 .header-btn:hover {
   background: rgba(255,255,255,.23);
 }
 
-/* SEARCH */
+
+/* ========================================
+   SEARCH
+======================================== */
 
 .toolbar {
   margin: 25px 0 17px;
@@ -133,14 +176,24 @@ button {
 
 .search-box input {
   width: 100%;
+
   padding: 14px 15px 14px 43px;
+
   background: var(--surface);
   color: var(--text);
+
   border: 1px solid var(--border);
   border-radius: 10px;
+
   outline: none;
   font-size: 14px;
+
   box-shadow: var(--shadow);
+  transition: .2s;
+}
+
+.search-box input::placeholder {
+  color: var(--muted);
 }
 
 .search-box input:focus {
@@ -152,16 +205,21 @@ button {
   position: absolute;
   left: 15px;
   top: 13px;
+
   color: var(--muted);
-  font-size: 17px;
+  font-size: 18px;
 }
 
-/* CATEGORY FILTERS */
+
+/* ========================================
+   CATEGORY FILTERS
+======================================== */
 
 .filters {
   display: flex;
   gap: 9px;
   flex-wrap: wrap;
+
   margin-bottom: 25px;
 }
 
@@ -169,10 +227,13 @@ button {
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--muted);
+
   padding: 9px 16px;
   border-radius: 30px;
+
   font-size: 12px;
   font-weight: 600;
+
   transition: .2s;
 }
 
@@ -187,22 +248,29 @@ button {
   border-color: var(--primary);
 }
 
-/* CATEGORY SECTION */
+
+/* ========================================
+   CATEGORY SECTION
+======================================== */
 
 .category {
-  margin-bottom: 23px;
+  margin-bottom: 25px;
 }
 
 .category-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+
   width: 100%;
-  padding: 0 2px 12px;
+  padding: 0 2px 13px;
+
   border: 0;
   background: transparent;
   color: var(--text);
+
   text-align: left;
+  cursor: pointer;
 }
 
 .category-title {
@@ -218,11 +286,14 @@ button {
 }
 
 .category-icon {
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
+  width: 35px;
+  height: 35px;
+
+  border-radius: 10px;
+
   display: grid;
   place-items: center;
+
   background: var(--primary-light);
   font-size: 17px;
 }
@@ -230,16 +301,18 @@ button {
 .category-count {
   font-size: 11px;
   color: var(--muted);
+
   background: var(--surface);
-  padding: 5px 9px;
+  padding: 5px 10px;
+
   border-radius: 20px;
   border: 1px solid var(--border);
 }
 
 .chevron {
   color: var(--muted);
-  transition: transform .2s;
   font-size: 13px;
+  transition: transform .2s;
 }
 
 .category.closed .chevron {
@@ -250,45 +323,63 @@ button {
   display: none;
 }
 
-/* LINK GRID */
+
+/* ========================================
+   LINK GRID
+======================================== */
 
 .link-grid {
   display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
 }
 
-/* LINK CARDS */
+
+/* ========================================
+   LINK CARDS
+======================================== */
 
 .link-card {
   display: flex;
   align-items: center;
   gap: 12px;
+
   min-width: 0;
   padding: 15px;
+
   border: 1px solid var(--border);
   background: var(--surface);
+
   border-radius: 12px;
+
   text-decoration: none;
   color: var(--text);
+
   transition: .2s;
   box-shadow: var(--shadow);
 }
 
 .link-card:hover {
   border-color: var(--primary);
+  background: var(--surface-hover);
+
   transform: translateY(-3px);
-  box-shadow: 0 7px 20px rgba(49,46,129,.10);
+
+  box-shadow: 0 7px 22px rgba(0,0,0,.15);
 }
 
 .link-icon {
   flex-shrink: 0;
+
   width: 42px;
   height: 42px;
+
   display: grid;
   place-items: center;
+
   border-radius: 11px;
   background: var(--primary-light);
+
   font-size: 20px;
 }
 
@@ -300,6 +391,7 @@ button {
 .link-name {
   font-size: 13px;
   font-weight: 700;
+
   overflow-wrap: anywhere;
 }
 
@@ -311,24 +403,36 @@ button {
 
 .open-icon {
   color: var(--muted);
-  font-size: 15px;
+  font-size: 16px;
   flex-shrink: 0;
+
+  transition: .2s;
 }
 
-/* EMPTY SEARCH */
+.link-card:hover .open-icon {
+  color: var(--primary);
+}
+
+
+/* ========================================
+   NO SEARCH RESULTS
+======================================== */
 
 .empty {
   text-align: center;
-  padding: 45px 15px;
+
+  padding: 50px 15px;
+
   color: var(--muted);
   background: var(--surface);
+
   border: 1px dashed var(--border);
   border-radius: 12px;
 }
 
 .empty-icon {
-  font-size: 30px;
-  margin-bottom: 10px;
+  font-size: 32px;
+  margin-bottom: 12px;
 }
 
 .empty strong {
@@ -340,26 +444,39 @@ button {
   font-size: 12px;
 }
 
-/* FOOTER */
+
+/* ========================================
+   FOOTER
+======================================== */
 
 .footer {
   text-align: center;
-  padding-top: 20px;
+
+  padding-top: 22px;
+
   font-size: 11px;
   color: var(--muted);
+
   border-top: 1px solid var(--border);
+
   margin-top: 35px;
 }
 
-/* RESPONSIVE */
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
 
 @media(max-width: 850px) {
+
   .link-grid {
-    grid-template-columns: repeat(2,minmax(0,1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
 }
 
 @media(max-width: 550px) {
+
   .container {
     padding: 12px 12px 30px;
   }
@@ -388,12 +505,13 @@ button {
   }
 
   .header-btn {
-    padding: 9px;
+    padding: 9px 10px;
     font-size: 11px;
   }
 
   .link-grid {
     grid-template-columns: 1fr;
+    gap: 10px;
   }
 
   .filters {
@@ -403,81 +521,101 @@ button {
   .filter {
     padding: 8px 12px;
   }
+
 }
+
 </style>
 </head>
+
 
 <body>
 
 <div class="container">
 
-  <!-- HEADER -->
 
-  <header class="header">
+<!-- =====================================
+     HEADER
+===================================== -->
 
-    <div class="brand">
+<header class="header">
 
-      <div class="logo">⚡</div>
+  <div class="brand">
 
-      <div>
-        <h1>Operations Hub</h1>
-        <p>Collections | Quick Access Portal</p>
-      </div>
+    <div class="logo">⚡</div>
 
-    </div>
-
-    <div class="header-actions">
-
-      <button
-        class="header-btn"
-        onclick="toggleTheme()"
-        title="Change theme"
-      >
-        ◐ Theme
-      </button>
-
-    </div>
-
-  </header>
-
-
-  <!-- SEARCH -->
-
-  <div class="toolbar">
-
-    <div class="search-box">
-
-      <span class="search-icon">⌕</span>
-
-      <input
-        type="search"
-        id="search"
-        placeholder="Search links, platforms or forms..."
-        autocomplete="off"
-      >
-
+    <div>
+      <h1>Operations Hub</h1>
+      <p>Collections | Quick Access Portal</p>
     </div>
 
   </div>
 
+  <div class="header-actions">
 
-  <!-- CATEGORY FILTERS -->
+    <button
+      class="header-btn"
+      id="themeButton"
+      onclick="toggleTheme()"
+      title="Switch theme"
+    >
+      ☀ Light Mode
+    </button>
 
-  <div class="filters" id="filters"></div>
+  </div>
+
+</header>
 
 
-  <!-- LINK CONTENT -->
+<!-- =====================================
+     SEARCH BAR
+===================================== -->
 
-  <main id="content"></main>
+<div class="toolbar">
+
+  <div class="search-box">
+
+    <span class="search-icon">⌕</span>
+
+    <input
+      type="search"
+      id="search"
+      placeholder="Search links, platforms or forms..."
+      autocomplete="off"
+    >
+
+  </div>
+
+</div>
 
 
-  <!-- FOOTER -->
+<!-- =====================================
+     CATEGORY FILTERS
+===================================== -->
 
-  <footer class="footer">
-    Operations Hub · Quick Access Dashboard
-    <br><br>
-    Your personal workspace
-  </footer>
+<div class="filters" id="filters"></div>
+
+
+<!-- =====================================
+     LINKS
+===================================== -->
+
+<main id="content"></main>
+
+
+<!-- =====================================
+     FOOTER
+===================================== -->
+
+<footer class="footer">
+
+  Operations Hub · Quick Access Dashboard
+
+  <br><br>
+
+  Your personal workspace
+
+</footer>
+
 
 </div>
 
@@ -487,7 +625,15 @@ button {
 /* =========================================
    1. CATEGORY CONFIGURATION
 
-   To create a new category, add its name here.
+   To add a category, add a new object below.
+
+   Example:
+
+   {
+     name: "Recovery",
+     icon: "💰"
+   }
+
 ========================================= */
 
 const CATEGORIES = [
@@ -508,17 +654,20 @@ const CATEGORIES = [
 /* =========================================
    2. LINK CONFIGURATION
 
-   To add a link, copy one object and change
-   its name, URL, category, type and icon.
+   To add a new link, copy an existing object.
 
-   To delete a link, remove its object.
+   To remove a link, delete its object.
 
    Category name must match CATEGORIES.
+
 ========================================= */
 
 const LINKS = [
 
+
+  // =====================================
   // FORMS
+  // =====================================
 
   {
     name: "Inhouse Recovery Responses",
@@ -553,7 +702,9 @@ const LINKS = [
   },
 
 
+  // =====================================
   // PLATFORMS
+  // =====================================
 
   {
     name: "Salesforce",
@@ -637,12 +788,14 @@ const LINKS = [
 let activeFilter = "All";
 
 const searchInput = document.getElementById("search");
+
 const content = document.getElementById("content");
+
 const filters = document.getElementById("filters");
 
 
 /* =========================================
-   4. HTML SAFETY
+   4. HTML ESCAPE
 ========================================= */
 
 function escapeHTML(value) {
@@ -661,7 +814,31 @@ function escapeHTML(value) {
 
 
 /* =========================================
-   5. RENDER CATEGORY FILTERS
+   5. VALIDATE LINK URL
+========================================= */
+
+function validUrl(value) {
+
+  try {
+
+    const url = new URL(value);
+
+    return (
+      url.protocol === "https:" ||
+      url.protocol === "http:"
+    );
+
+  } catch {
+
+    return false;
+
+  }
+
+}
+
+
+/* =========================================
+   6. RENDER CATEGORY FILTERS
 ========================================= */
 
 function renderFilters() {
@@ -669,8 +846,11 @@ function renderFilters() {
   filters.innerHTML = "";
 
   const options = [
+
     "All",
+
     ...CATEGORIES.map(category => category.name)
+
   ];
 
   options.forEach(option => {
@@ -702,7 +882,7 @@ function renderFilters() {
 
 
 /* =========================================
-   6. RENDER LINKS
+   7. RENDER LINKS
 ========================================= */
 
 function render() {
@@ -718,21 +898,22 @@ function render() {
   let found = 0;
 
 
-  // Display categories
-
   CATEGORIES.forEach(category => {
 
-    // Category filter condition
+
+    // FILTER CATEGORY
 
     if (
       activeFilter !== "All" &&
       activeFilter !== category.name
     ) {
+
       return;
+
     }
 
 
-    // Search and category matching
+    // FILTER LINKS BASED ON SEARCH
 
     const categoryLinks = LINKS.filter(link => {
 
@@ -747,7 +928,11 @@ function render() {
         link.url
 
       ].some(value =>
-        String(value || "").toLowerCase().includes(search)
+
+        String(value || "")
+          .toLowerCase()
+          .includes(search)
+
       );
 
       return matchesCategory && matchesSearch;
@@ -755,23 +940,25 @@ function render() {
     });
 
 
-    // Skip empty categories
+    // SKIP EMPTY CATEGORY
 
     if (categoryLinks.length === 0) {
+
       return;
+
     }
 
     found += categoryLinks.length;
 
 
-    // Category section
+    // CREATE CATEGORY
 
     const section = document.createElement("section");
 
     section.className = "category";
 
 
-    // Category header
+    // CATEGORY HEADER
 
     const header = document.createElement("button");
 
@@ -804,30 +991,45 @@ function render() {
     `;
 
 
-    // Expand / collapse category
+    // COLLAPSE / EXPAND
 
     header.addEventListener("click", () => {
 
       section.classList.toggle("closed");
 
       header.setAttribute(
+
         "aria-expanded",
+
         String(!section.classList.contains("closed"))
+
       );
 
     });
 
 
-    // Link grid
+    // CREATE LINK GRID
 
     const grid = document.createElement("div");
 
     grid.className = "link-grid";
 
 
-    // Display individual links
+    // DISPLAY LINKS
 
     categoryLinks.forEach(link => {
+
+
+      // Skip invalid URLs
+
+      if (!validUrl(link.url)) {
+
+        console.warn("Invalid URL:", link.name);
+
+        return;
+
+      }
+
 
       const card = document.createElement("a");
 
@@ -877,7 +1079,7 @@ function render() {
   });
 
 
-  // No results
+  // NO RESULTS
 
   if (found === 0) {
 
@@ -903,14 +1105,14 @@ function render() {
 
 
 /* =========================================
-   7. SEARCH
+   8. SEARCH
 ========================================= */
 
 searchInput.addEventListener("input", render);
 
 
 /* =========================================
-   8. DARK / LIGHT THEME
+   9. DARK / LIGHT THEME
 ========================================= */
 
 function toggleTheme() {
@@ -918,21 +1120,54 @@ function toggleTheme() {
   const current = document.documentElement
     .getAttribute("data-theme");
 
-  const next = current === "dark" ? "light" : "dark";
+  const next =
+    current === "dark" ? "light" : "dark";
+
+
+  // CHANGE THEME
 
   document.documentElement.setAttribute(
     "data-theme",
     next
   );
 
+
+  // UPDATE BUTTON TEXT
+
+  document.getElementById("themeButton").textContent =
+
+    next === "dark"
+      ? "☀ Light Mode"
+      : "🌙 Dark Mode";
+
 }
 
 
 /* =========================================
-   9. INITIALIZE DASHBOARD
+   10. INITIALIZE DASHBOARD
 ========================================= */
 
-render();
+function initializeDashboard() {
+
+  // ALWAYS START IN DARK MODE
+
+  document.documentElement.setAttribute(
+    "data-theme",
+    "dark"
+  );
+
+  document.getElementById("themeButton").textContent =
+    "☀ Light Mode";
+
+  render();
+
+}
+
+
+// RUN DASHBOARD
+
+initializeDashboard();
+
 
 </script>
 
