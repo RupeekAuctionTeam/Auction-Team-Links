@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Operations Hub | Quick Access</title>
 
 <style>
@@ -29,24 +30,32 @@
   --shadow: 0 4px 18px rgba(0,0,0,.15);
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
   font-family: Inter, "Segoe UI", Arial, sans-serif;
   background: var(--bg);
   color: var(--text);
-  transition: .2s;
+  transition: background .2s, color .2s;
 }
 
-button, input, select { font: inherit; }
+button, input {
+  font: inherit;
+}
 
-button { cursor: pointer; }
+button {
+  cursor: pointer;
+}
+
+/* MAIN CONTAINER */
 
 .container {
   max-width: 1200px;
   margin: auto;
-  padding: 25px 24px 55px;
+  padding: 25px 24px 40px;
 }
 
 /* HEADER */
@@ -54,8 +63,8 @@ button { cursor: pointer; }
 .header {
   background: linear-gradient(115deg,#172554,#3730a3,#6654df);
   color: white;
-  border-radius: 18px;
-  padding: 27px 30px;
+  border-radius: 16px;
+  padding: 25px 28px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -78,11 +87,12 @@ button { cursor: pointer; }
   display: grid;
   place-items: center;
   font-size: 25px;
+  flex-shrink: 0;
 }
 
 .header h1 {
   margin: 0;
-  font-size: 24px;
+  font-size: 23px;
   font-weight: 750;
 }
 
@@ -101,70 +111,36 @@ button { cursor: pointer; }
   border: 1px solid rgba(255,255,255,.25);
   color: white;
   background: rgba(255,255,255,.12);
-  padding: 10px 13px;
+  padding: 10px 14px;
   border-radius: 9px;
   font-size: 13px;
 }
 
-.header-btn:hover { background: rgba(255,255,255,.23); }
-
-/* STATS */
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(4,1fr);
-  gap: 15px;
-  margin: 23px 0;
-}
-
-.stat {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 13px;
-  padding: 17px 19px;
-  box-shadow: var(--shadow);
-}
-
-.stat-label {
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.stat-value {
-  font-size: 26px;
-  font-weight: 750;
-  margin-top: 7px;
-}
-
-.stat-icon {
-  float: right;
-  font-size: 21px;
+.header-btn:hover {
+  background: rgba(255,255,255,.23);
 }
 
 /* SEARCH */
 
 .toolbar {
-  display: flex;
-  gap: 12px;
-  margin-bottom: 17px;
-  align-items: center;
+  margin: 25px 0 17px;
 }
 
 .search-box {
-  flex: 1;
   position: relative;
+  width: 100%;
 }
 
 .search-box input {
   width: 100%;
-  padding: 13px 15px 13px 42px;
+  padding: 14px 15px 14px 43px;
   background: var(--surface);
   color: var(--text);
   border: 1px solid var(--border);
   border-radius: 10px;
   outline: none;
   font-size: 14px;
+  box-shadow: var(--shadow);
 }
 
 .search-box input:focus {
@@ -174,46 +150,35 @@ button { cursor: pointer; }
 
 .search-icon {
   position: absolute;
-  left: 14px;
-  top: 12px;
+  left: 15px;
+  top: 13px;
   color: var(--muted);
+  font-size: 17px;
 }
 
-.action-btn {
-  padding: 12px 15px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text);
-  border-radius: 9px;
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.action-btn.primary {
-  background: var(--primary);
-  color: white;
-  border-color: var(--primary);
-}
-
-.action-btn:hover { opacity: .85; }
-
-/* FILTERS */
+/* CATEGORY FILTERS */
 
 .filters {
   display: flex;
-  gap: 8px;
+  gap: 9px;
   flex-wrap: wrap;
-  margin-bottom: 24px;
+  margin-bottom: 25px;
 }
 
 .filter {
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--muted);
-  padding: 8px 14px;
+  padding: 9px 16px;
   border-radius: 30px;
   font-size: 12px;
   font-weight: 600;
+  transition: .2s;
+}
+
+.filter:hover {
+  border-color: var(--primary);
+  color: var(--primary);
 }
 
 .filter.active {
@@ -222,19 +187,22 @@ button { cursor: pointer; }
   border-color: var(--primary);
 }
 
-/* CATEGORY */
+/* CATEGORY SECTION */
 
 .category {
-  margin-bottom: 22px;
+  margin-bottom: 23px;
 }
 
 .category-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  width: 100%;
   padding: 0 2px 12px;
-  cursor: pointer;
-  user-select: none;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
 }
 
 .category-title {
@@ -250,13 +218,13 @@ button { cursor: pointer; }
 }
 
 .category-icon {
-  width: 32px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
   border-radius: 9px;
   display: grid;
   place-items: center;
   background: var(--primary-light);
-  font-size: 16px;
+  font-size: 17px;
 }
 
 .category-count {
@@ -271,11 +239,18 @@ button { cursor: pointer; }
 .chevron {
   color: var(--muted);
   transition: transform .2s;
+  font-size: 13px;
 }
 
-.category.closed .chevron { transform: rotate(-90deg); }
+.category.closed .chevron {
+  transform: rotate(-90deg);
+}
 
-.category.closed .link-grid { display: none; }
+.category.closed .link-grid {
+  display: none;
+}
+
+/* LINK GRID */
 
 .link-grid {
   display: grid;
@@ -283,7 +258,7 @@ button { cursor: pointer; }
   gap: 12px;
 }
 
-/* LINK CARD */
+/* LINK CARDS */
 
 .link-card {
   display: flex;
@@ -302,18 +277,19 @@ button { cursor: pointer; }
 
 .link-card:hover {
   border-color: var(--primary);
-  transform: translateY(-2px);
+  transform: translateY(-3px);
+  box-shadow: 0 7px 20px rgba(49,46,129,.10);
 }
 
 .link-icon {
   flex-shrink: 0;
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   display: grid;
   place-items: center;
   border-radius: 11px;
   background: var(--primary-light);
-  font-size: 19px;
+  font-size: 20px;
 }
 
 .link-info {
@@ -333,28 +309,13 @@ button { cursor: pointer; }
   font-size: 11px;
 }
 
-.link-actions {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.icon-btn {
-  border: 0;
-  background: transparent;
+.open-icon {
   color: var(--muted);
-  font-size: 16px;
-  padding: 5px;
-  border-radius: 6px;
+  font-size: 15px;
+  flex-shrink: 0;
 }
 
-.icon-btn:hover { background: var(--primary-light); }
-
-.favorite.active { color: #e5a000; }
-
-.open-icon { font-size: 14px; }
-
-/* EMPTY */
+/* EMPTY SEARCH */
 
 .empty {
   text-align: center;
@@ -365,70 +326,25 @@ button { cursor: pointer; }
   border-radius: 12px;
 }
 
-.empty div { font-size: 30px; margin-bottom: 10px; }
-
-/* MODAL */
-
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  background: rgba(10,15,30,.55);
-  display: none;
-  justify-content: center;
-  align-items: center;
-  padding: 15px;
+.empty-icon {
+  font-size: 30px;
+  margin-bottom: 10px;
 }
 
-.modal-overlay.show { display: flex; }
-
-.modal {
-  width: 100%;
-  max-width: 460px;
-  background: var(--surface);
+.empty strong {
   color: var(--text);
-  border-radius: 15px;
-  padding: 23px;
-  box-shadow: 0 20px 60px rgba(0,0,0,.2);
-  max-height: 90vh;
-  overflow-y: auto;
+  font-size: 14px;
 }
 
-.modal h3 { margin: 0 0 20px; }
-
-.form-group { margin-bottom: 14px; }
-
-.form-group label {
-  display: block;
+.empty p {
   font-size: 12px;
-  font-weight: 650;
-  margin-bottom: 7px;
 }
 
-.form-group input,
-.form-group select {
-  width: 100%;
-  padding: 11px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--bg);
-  color: var(--text);
-  outline: none;
-}
-
-.form-group input:focus,
-.form-group select:focus { border-color: var(--primary); }
-
-.modal-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 9px;
-  margin-top: 20px;
-}
+/* FOOTER */
 
 .footer {
   text-align: center;
-  padding-top: 22px;
+  padding-top: 20px;
   font-size: 11px;
   color: var(--muted);
   border-top: 1px solid var(--border);
@@ -437,537 +353,588 @@ button { cursor: pointer; }
 
 /* RESPONSIVE */
 
-@media(max-width:850px) {
-  .link-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .stats { grid-template-columns: repeat(2,1fr); }
+@media(max-width: 850px) {
+  .link-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
 }
 
-@media(max-width:550px) {
-  .container { padding: 12px 12px 35px; }
-  .header { padding: 19px; align-items: flex-start; }
-  .header h1 { font-size: 19px; }
-  .logo { width: 40px; height: 40px; }
-  .header-actions { flex-direction: column; }
-  .header-btn { padding: 8px; font-size: 11px; }
-  .link-grid { grid-template-columns: 1fr; }
-  .toolbar { flex-wrap: wrap; }
-  .search-box { flex-basis: 100%; }
-  .action-btn { flex: 1; }
+@media(max-width: 550px) {
+  .container {
+    padding: 12px 12px 30px;
+  }
+
+  .header {
+    padding: 18px;
+    align-items: center;
+  }
+
+  .header h1 {
+    font-size: 19px;
+  }
+
+  .header p {
+    font-size: 11px;
+  }
+
+  .logo {
+    width: 40px;
+    height: 40px;
+    font-size: 21px;
+  }
+
+  .header-actions {
+    flex-shrink: 0;
+  }
+
+  .header-btn {
+    padding: 9px;
+    font-size: 11px;
+  }
+
+  .link-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filters {
+    gap: 7px;
+  }
+
+  .filter {
+    padding: 8px 12px;
+  }
 }
 </style>
 </head>
 
 <body>
+
 <div class="container">
 
-<header class="header">
-  <div class="brand">
-    <div class="logo">⚡</div>
-    <div>
-      <h1>Operations Hub</h1>
-      <p>Collections | Quick Access Portal</p>
+  <!-- HEADER -->
+
+  <header class="header">
+
+    <div class="brand">
+
+      <div class="logo">⚡</div>
+
+      <div>
+        <h1>Operations Hub</h1>
+        <p>Collections | Quick Access Portal</p>
+      </div>
+
     </div>
+
+    <div class="header-actions">
+
+      <button
+        class="header-btn"
+        onclick="toggleTheme()"
+        title="Change theme"
+      >
+        ◐ Theme
+      </button>
+
+    </div>
+
+  </header>
+
+
+  <!-- SEARCH -->
+
+  <div class="toolbar">
+
+    <div class="search-box">
+
+      <span class="search-icon">⌕</span>
+
+      <input
+        type="search"
+        id="search"
+        placeholder="Search links, platforms or forms..."
+        autocomplete="off"
+      >
+
+    </div>
+
   </div>
 
-  <div class="header-actions">
-    <button class="header-btn" onclick="toggleTheme()">◐ Theme</button>
-    <button class="header-btn" onclick="exportData()">↓ Backup</button>
-  </div>
-</header>
 
-<section class="stats">
-  <div class="stat">
-    <span class="stat-icon">🔗</span>
-    <div class="stat-label">TOTAL LINKS</div>
-    <div class="stat-value" id="totalLinks">0</div>
-  </div>
-  <div class="stat">
-    <span class="stat-icon">📂</span>
-    <div class="stat-label">CATEGORIES</div>
-    <div class="stat-value" id="totalCategories">0</div>
-  </div>
-  <div class="stat">
-    <span class="stat-icon">⭐</span>
-    <div class="stat-label">FAVOURITES</div>
-    <div class="stat-value" id="totalFavorites">0</div>
-  </div>
-  <div class="stat">
-    <span class="stat-icon">🕒</span>
-    <div class="stat-label">CUSTOM LINKS</div>
-    <div class="stat-value" id="customLinks">0</div>
-  </div>
-</section>
+  <!-- CATEGORY FILTERS -->
 
-<div class="toolbar">
-  <div class="search-box">
-    <span class="search-icon">⌕</span>
-    <input type="search" id="search"
-      placeholder="Search links, platforms or forms..."
-      oninput="render()">
-  </div>
-  <button class="action-btn" onclick="addCategory()">+ Category</button>
-  <button class="action-btn primary" onclick="openModal()">+ Add Link</button>
+  <div class="filters" id="filters"></div>
+
+
+  <!-- LINK CONTENT -->
+
+  <main id="content"></main>
+
+
+  <!-- FOOTER -->
+
+  <footer class="footer">
+    Operations Hub · Quick Access Dashboard
+    <br><br>
+    Your personal workspace
+  </footer>
+
 </div>
 
-<div class="filters" id="filters"></div>
-
-<main id="content"></main>
-
-<footer class="footer">
-  Operations Hub · Quick Access Dashboard
-  <br><br>
-  Your personal workspace
-</footer>
-
-</div>
-
-<!-- ADD / EDIT MODAL -->
-
-<div class="modal-overlay" id="modalOverlay" onclick="overlayClose(event)">
-  <div class="modal">
-    <h3 id="modalTitle">Add New Link</h3>
-
-    <form id="linkForm" onsubmit="saveLink(event)">
-      <input type="hidden" id="editId">
-
-      <div class="form-group">
-        <label>Link Name *</label>
-        <input id="linkName" required placeholder="Enter link name">
-      </div>
-
-      <div class="form-group">
-        <label>URL *</label>
-        <input id="linkUrl" type="url" required placeholder="https://example.com">
-      </div>
-
-      <div class="form-group">
-        <label>Category *</label>
-        <select id="linkCategory" required></select>
-      </div>
-
-      <div class="form-group">
-        <label>Link Type</label>
-        <input id="linkType" placeholder="Example: Google Sheets, Platform">
-      </div>
-
-      <div class="form-group">
-        <label>Icon (Emoji)</label>
-        <input id="linkIcon" maxlength="5" placeholder="🔗">
-      </div>
-
-      <div class="modal-actions">
-        <button type="button" class="action-btn" onclick="closeModal()">Cancel</button>
-        <button type="submit" class="action-btn primary">Save Link</button>
-      </div>
-    </form>
-  </div>
-</div>
 
 <script>
 
-/* DEFAULT DATA */
+/* =========================================
+   1. CATEGORY CONFIGURATION
 
-const defaultData = [
+   To create a new category, add its name here.
+========================================= */
+
+const CATEGORIES = [
+
   {
-    id: 1, name: "Inhouse Recovery Responses",
-    url: "https://docs.google.com/spreadsheets/d/1gHaXfk77Jq9qdwhXA8yl-ctWr7MpHIFKm9sMN4duV_w/edit?gid=1711030327#gid=1711030327",
-    category: "Forms", type: "Google Sheets", icon: "📊"
+    name: "Forms",
+    icon: "📝"
   },
+
   {
-    id: 2, name: "Inhouse Recovery Update Form",
-    url: "https://docs.google.com/forms/d/e/1FAIpQLScVcLnZjPYVO4DQWZt_4yA24gPxC7puUESkYt_tyw4DE6dF2Q/viewform",
-    category: "Forms", type: "Google Forms", icon: "📝"
-  },
-  {
-    id: 3, name: "ITO / RnRP Booking Form",
-    url: "https://docs.google.com/forms/d/e/1FAIpQLSdNoHUiUOFtBj-NX1CuLRWxp-zXH0sNBKjuunQxHozAOf1tHA/viewform?pli=1&pli=1",
-    category: "Forms", type: "Google Forms", icon: "📋"
-  },
-  {
-    id: 4, name: "Un-Resolved SF Tickets Form",
-    url: "https://docs.google.com/forms/d/e/1FAIpQLSekCFOSrNt2mbnpYASRCmzC3S1JVdldkNogI4Do3hZcc2qaYQ/viewform",
-    category: "Forms", type: "Google Forms", icon: "🎫"
-  },
-  {
-    id: 5, name: "Salesforce",
-    url: "https://rupeek.lightning.force.com/lightning/page/home",
-    category: "Platforms", type: "CRM Platform", icon: "☁️"
-  },
-  {
-    id: 6, name: "Collection Portal",
-    url: "https://collection.rupeek.com/portal/cases",
-    category: "Platforms", type: "Collection Platform", icon: "📁"
-  },
-  {
-    id: 7, name: "TATA Dialer",
-    url: "https://cloudphone.tatateleservices.com/dialer/login",
-    category: "Platforms", type: "Dialer", icon: "📞"
-  },
-  {
-    id: 8, name: "TATA Admin",
-    url: "https://cloudphone.tatateleservices.com/manage-leads",
-    category: "Platforms", type: "Admin Platform", icon: "⚙️"
-  },
-  {
-    id: 9, name: "Core DB",
-    url: "https://rupeekwebsvc.rupeek.com/",
-    category: "Platforms", type: "Database", icon: "🗄️"
-  },
-  {
-    id: 10, name: "Growth",
-    url: "https://growth.rupeek.com/login",
-    category: "Platforms", type: "Platform", icon: "📈"
-  },
-  {
-    id: 11, name: "Leegality",
-    url: "https://app1.leegality.com/login",
-    category: "Platforms", type: "Documentation", icon: "📄"
-  },
-  {
-    id: 12, name: "Tableau",
-    url: "https://tableau-prod.rupeek.com/#/site/Rupeek/explore?:iid=27",
-    category: "Platforms", type: "Analytics", icon: "📊"
-  },
-  {
-    id: 13, name: "RCPL Ledger",
-    url: "https://tableau-prod.rupeek.com/#/site/Rupeek/views/RCPLStatementGenerator/Dashboard?:iid=1",
-    category: "Platforms", type: "Ledger", icon: "📚"
+    name: "Platforms",
+    icon: "💻"
   }
+
 ];
 
-const defaultCategories = ["Forms", "Platforms"];
 
-let links = loadJSON("opsLinks", defaultData);
-let categories = loadJSON("opsCategories", defaultCategories);
-let favorites = loadJSON("opsFavorites", []);
+/* =========================================
+   2. LINK CONFIGURATION
+
+   To add a link, copy one object and change
+   its name, URL, category, type and icon.
+
+   To delete a link, remove its object.
+
+   Category name must match CATEGORIES.
+========================================= */
+
+const LINKS = [
+
+  // FORMS
+
+  {
+    name: "Inhouse Recovery Responses",
+    url: "https://docs.google.com/spreadsheets/d/1gHaXfk77Jq9qdwhXA8yl-ctWr7MpHIFKm9sMN4duV_w/edit?gid=1711030327#gid=1711030327",
+    category: "Forms",
+    type: "Google Sheets",
+    icon: "📊"
+  },
+
+  {
+    name: "Inhouse Recovery Update Form",
+    url: "https://docs.google.com/forms/d/e/1FAIpQLScVcLnZjPYVO4DQWZt_4yA24gPxC7puUESkYt_tyw4DE6dF2Q/viewform",
+    category: "Forms",
+    type: "Google Forms",
+    icon: "📝"
+  },
+
+  {
+    name: "ITO / RnRP Booking Form",
+    url: "https://docs.google.com/forms/d/e/1FAIpQLSdNoHUiUOFtBj-NX1CuLRWxp-zXH0sNBKjuunQxHozAOf1tHA/viewform?pli=1&pli=1",
+    category: "Forms",
+    type: "Google Forms",
+    icon: "📋"
+  },
+
+  {
+    name: "Un-Resolved SF Tickets Form",
+    url: "https://docs.google.com/forms/d/e/1FAIpQLSekCFOSrNt2mbnpYASRCmzC3S1JVdldkNogI4Do3hZcc2qaYQ/viewform",
+    category: "Forms",
+    type: "Google Forms",
+    icon: "🎫"
+  },
+
+
+  // PLATFORMS
+
+  {
+    name: "Salesforce",
+    url: "https://rupeek.lightning.force.com/lightning/page/home",
+    category: "Platforms",
+    type: "CRM Platform",
+    icon: "☁️"
+  },
+
+  {
+    name: "Collection Portal",
+    url: "https://collection.rupeek.com/portal/cases",
+    category: "Platforms",
+    type: "Collection Platform",
+    icon: "📁"
+  },
+
+  {
+    name: "TATA Dialer",
+    url: "https://cloudphone.tatateleservices.com/dialer/login",
+    category: "Platforms",
+    type: "Dialer",
+    icon: "📞"
+  },
+
+  {
+    name: "TATA Admin",
+    url: "https://cloudphone.tatateleservices.com/manage-leads",
+    category: "Platforms",
+    type: "Admin Platform",
+    icon: "⚙️"
+  },
+
+  {
+    name: "Core DB",
+    url: "https://rupeekwebsvc.rupeek.com/",
+    category: "Platforms",
+    type: "Database",
+    icon: "🗄️"
+  },
+
+  {
+    name: "Growth",
+    url: "https://growth.rupeek.com/login",
+    category: "Platforms",
+    type: "Platform",
+    icon: "📈"
+  },
+
+  {
+    name: "Leegality",
+    url: "https://app1.leegality.com/login",
+    category: "Platforms",
+    type: "Documentation",
+    icon: "📄"
+  },
+
+  {
+    name: "Tableau",
+    url: "https://tableau-prod.rupeek.com/#/site/Rupeek/explore?:iid=27",
+    category: "Platforms",
+    type: "Analytics",
+    icon: "📊"
+  },
+
+  {
+    name: "RCPL Ledger",
+    url: "https://tableau-prod.rupeek.com/#/site/Rupeek/views/RCPLStatementGenerator/Dashboard?:iid=1",
+    category: "Platforms",
+    type: "Ledger",
+    icon: "📚"
+  }
+
+];
+
+
+/* =========================================
+   3. INITIAL SETTINGS
+========================================= */
+
 let activeFilter = "All";
 
-function loadJSON(key, fallback) {
-  try {
-    const saved = localStorage.getItem(key);
-    return saved ? JSON.parse(saved) : structuredClone(fallback);
-  } catch {
-    return structuredClone(fallback);
-  }
-}
+const searchInput = document.getElementById("search");
+const content = document.getElementById("content");
+const filters = document.getElementById("filters");
 
-function persist() {
-  localStorage.setItem("opsLinks", JSON.stringify(links));
-  localStorage.setItem("opsCategories", JSON.stringify(categories));
-  localStorage.setItem("opsFavorites", JSON.stringify(favorites));
-}
+
+/* =========================================
+   4. HTML SAFETY
+========================================= */
 
 function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, c => ({
-    "&":"&amp;", "<":"&lt;", ">":"&gt;",
-    '"':"&quot;", "'":"&#39;"
-  })[c]);
+
+  return String(value).replace(/[&<>"']/g, char => ({
+
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+
+  })[char]);
+
 }
 
-function validUrl(value) {
-  try {
-    const u = new URL(value);
-    return u.protocol === "https:" || u.protocol === "http:";
-  } catch {
-    return false;
-  }
+
+/* =========================================
+   5. RENDER CATEGORY FILTERS
+========================================= */
+
+function renderFilters() {
+
+  filters.innerHTML = "";
+
+  const options = [
+    "All",
+    ...CATEGORIES.map(category => category.name)
+  ];
+
+  options.forEach(option => {
+
+    const button = document.createElement("button");
+
+    button.type = "button";
+
+    button.className =
+      "filter" +
+      (activeFilter === option ? " active" : "");
+
+    button.textContent =
+      (option === "All" ? "◈ " : "• ") + option;
+
+    button.addEventListener("click", () => {
+
+      activeFilter = option;
+
+      render();
+
+    });
+
+    filters.appendChild(button);
+
+  });
+
 }
 
-/* RENDER */
+
+/* =========================================
+   6. RENDER LINKS
+========================================= */
 
 function render() {
-  const search = document.getElementById("search").value.toLowerCase();
 
-  document.getElementById("totalLinks").textContent = links.length;
-  document.getElementById("totalCategories").textContent = categories.length;
-  document.getElementById("totalFavorites").textContent = favorites.length;
-  document.getElementById("customLinks").textContent =
-    links.filter(l => !defaultData.some(d => d.id === l.id)).length;
+  const search = searchInput.value
+    .trim()
+    .toLowerCase();
+
+  content.innerHTML = "";
 
   renderFilters();
 
-  const content = document.getElementById("content");
-  content.innerHTML = "";
-
-  let visibleCategories = activeFilter === "All"
-    ? categories
-    : activeFilter === "Favourites"
-      ? categories
-      : [activeFilter];
-
   let found = 0;
 
-  visibleCategories.forEach(category => {
-    let items = links.filter(link => {
-      const matchesCategory = link.category === category;
-      const matchesFavorite = activeFilter !== "Favourites" ||
-        favorites.includes(link.id);
-      const matchesSearch =
-        link.name.toLowerCase().includes(search) ||
-        link.type.toLowerCase().includes(search) ||
-        link.category.toLowerCase().includes(search);
 
-      return matchesCategory && matchesFavorite && matchesSearch;
+  // Display categories
+
+  CATEGORIES.forEach(category => {
+
+    // Category filter condition
+
+    if (
+      activeFilter !== "All" &&
+      activeFilter !== category.name
+    ) {
+      return;
+    }
+
+
+    // Search and category matching
+
+    const categoryLinks = LINKS.filter(link => {
+
+      const matchesCategory =
+        link.category === category.name;
+
+      const matchesSearch = [
+
+        link.name,
+        link.type,
+        link.category,
+        link.url
+
+      ].some(value =>
+        String(value || "").toLowerCase().includes(search)
+      );
+
+      return matchesCategory && matchesSearch;
+
     });
 
-    if (!items.length) return;
 
-    found += items.length;
+    // Skip empty categories
+
+    if (categoryLinks.length === 0) {
+      return;
+    }
+
+    found += categoryLinks.length;
+
+
+    // Category section
 
     const section = document.createElement("section");
+
     section.className = "category";
 
-    section.innerHTML = `
-      <div class="category-header" onclick="toggleSection(this)">
-        <div class="category-title">
-          <div class="category-icon">📂</div>
-          <h2>${escapeHTML(category)}</h2>
-          <span class="category-count">${items.length} links</span>
+
+    // Category header
+
+    const header = document.createElement("button");
+
+    header.type = "button";
+
+    header.className = "category-header";
+
+    header.setAttribute("aria-expanded", "true");
+
+    header.innerHTML = `
+
+      <div class="category-title">
+
+        <div class="category-icon">
+          ${escapeHTML(category.icon)}
         </div>
-        <span class="chevron">▼</span>
+
+        <h2>
+          ${escapeHTML(category.name)}
+        </h2>
+
+        <span class="category-count">
+          ${categoryLinks.length} links
+        </span>
+
       </div>
-      <div class="link-grid">
-        ${items.map(link => `
-          <div class="link-card">
-            <div class="link-icon">${escapeHTML(link.icon || "🔗")}</div>
-            <div class="link-info"
-              style="cursor:pointer"
-              onclick="openLink(${link.id})">
-              <div class="link-name">${escapeHTML(link.name)}</div>
-              <div class="link-type">${escapeHTML(link.type || "Website")}</div>
-            </div>
-            <div class="link-actions">
-              <button class="icon-btn favorite ${favorites.includes(link.id) ? "active" : ""}"
-                title="Favourite"
-                onclick="toggleFavorite(event,${link.id})">★</button>
-              <button class="icon-btn"
-                title="Edit"
-                onclick="editLink(event,${link.id})">✎</button>
-              <button class="icon-btn open-icon"
-                title="Open"
-                onclick="openLink(${link.id})">↗</button>
-            </div>
-          </div>
-        `).join("")}
-      </div>
+
+      <span class="chevron">▼</span>
+
     `;
 
+
+    // Expand / collapse category
+
+    header.addEventListener("click", () => {
+
+      section.classList.toggle("closed");
+
+      header.setAttribute(
+        "aria-expanded",
+        String(!section.classList.contains("closed"))
+      );
+
+    });
+
+
+    // Link grid
+
+    const grid = document.createElement("div");
+
+    grid.className = "link-grid";
+
+
+    // Display individual links
+
+    categoryLinks.forEach(link => {
+
+      const card = document.createElement("a");
+
+      card.className = "link-card";
+
+      card.href = link.url;
+
+      card.target = "_blank";
+
+      card.rel = "noopener noreferrer";
+
+      card.innerHTML = `
+
+        <div class="link-icon">
+          ${escapeHTML(link.icon || "🔗")}
+        </div>
+
+        <div class="link-info">
+
+          <div class="link-name">
+            ${escapeHTML(link.name)}
+          </div>
+
+          <div class="link-type">
+            ${escapeHTML(link.type || "Website")}
+          </div>
+
+        </div>
+
+        <div class="open-icon">
+          ↗
+        </div>
+
+      `;
+
+      grid.appendChild(card);
+
+    });
+
+
+    section.appendChild(header);
+
+    section.appendChild(grid);
+
     content.appendChild(section);
+
   });
 
-  if (!found) {
+
+  // No results
+
+  if (found === 0) {
+
     content.innerHTML = `
+
       <div class="empty">
-        <div>🔍</div>
+
+        <div class="empty-icon">🔍</div>
+
         <strong>No links found</strong>
-        <p>Try another search or add a new link.</p>
-      </div>`;
-  }
-}
 
-/* FILTERS */
+        <p>
+          Try a different search or select another category.
+        </p>
 
-function renderFilters() {
-  const options = ["All", "Favourites", ...categories];
+      </div>
 
-  document.getElementById("filters").innerHTML =
-    options.map(option => `
-      <button class="filter ${activeFilter === option ? "active" : ""}"
-        onclick="setFilter('${escapeHTML(option)}')">
-        ${option === "All" ? "◈ " : option === "Favourites" ? "★ " : "• "}
-        ${escapeHTML(option)}
-      </button>
-    `).join("");
-}
+    `;
 
-function setFilter(value) {
-  activeFilter = value;
-  render();
-}
-
-/* CATEGORY */
-
-function toggleSection(header) {
-  header.parentElement.classList.toggle("closed");
-}
-
-function addCategory() {
-  const name = prompt("Enter new category name:");
-  if (!name || !name.trim()) return;
-
-  const category = name.trim();
-
-  if (categories.some(c => c.toLowerCase() === category.toLowerCase())) {
-    alert("Category already exists.");
-    return;
   }
 
-  categories.push(category);
-  persist();
-  activeFilter = category;
-  render();
 }
 
-/* LINK MODAL */
 
-function openModal() {
-  document.getElementById("linkForm").reset();
-  document.getElementById("editId").value = "";
-  document.getElementById("modalTitle").textContent = "Add New Link";
+/* =========================================
+   7. SEARCH
+========================================= */
 
-  updateCategorySelect();
-  document.getElementById("modalOverlay").classList.add("show");
-}
+searchInput.addEventListener("input", render);
 
-function closeModal() {
-  document.getElementById("modalOverlay").classList.remove("show");
-}
 
-function overlayClose(event) {
-  if (event.target.id === "modalOverlay") closeModal();
-}
-
-function updateCategorySelect(selected = "") {
-  const select = document.getElementById("linkCategory");
-
-  select.innerHTML = categories.map(c =>
-    `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`
-  ).join("");
-
-  if (selected) select.value = selected;
-}
-
-function saveLink(event) {
-  event.preventDefault();
-
-  const id = Number(document.getElementById("editId").value);
-  const name = document.getElementById("linkName").value.trim();
-  const url = document.getElementById("linkUrl").value.trim();
-  const category = document.getElementById("linkCategory").value;
-  const type = document.getElementById("linkType").value.trim() || "Website";
-  const icon = document.getElementById("linkIcon").value.trim() || "🔗";
-
-  if (!validUrl(url)) {
-    alert("Please enter a valid HTTP or HTTPS URL.");
-    return;
-  }
-
-  const data = { id: id || Date.now(), name, url, category, type, icon };
-
-  if (id) {
-    links = links.map(link => link.id === id ? data : link);
-  } else {
-    links.push(data);
-  }
-
-  persist();
-  activeFilter = category;
-  document.getElementById("search").value = "";
-  closeModal();
-  render();
-}
-
-/* EDIT / DELETE */
-
-function editLink(event, id) {
-  event.stopPropagation();
-
-  const link = links.find(l => l.id === id);
-  if (!link) return;
-
-  document.getElementById("editId").value = link.id;
-  document.getElementById("linkName").value = link.name;
-  document.getElementById("linkUrl").value = link.url;
-  document.getElementById("linkType").value = link.type;
-  document.getElementById("linkIcon").value = link.icon;
-
-  updateCategorySelect(link.category);
-
-  document.getElementById("modalTitle").textContent = "Edit Link";
-  document.getElementById("modalOverlay").classList.add("show");
-
-  // Right-click a card or use browser developer tools
-  // if you need to delete a link.
-  if (confirm("Do you want to edit this link?")) return;
-
-  // Deletion is available through the next prompt.
-  if (confirm("Delete this link permanently?")) {
-    deleteLink(id);
-  }
-}
-
-function deleteLink(id) {
-  links = links.filter(l => l.id !== id);
-  favorites = favorites.filter(f => f !== id);
-  persist();
-  render();
-}
-
-/* FAVORITES */
-
-function toggleFavorite(event, id) {
-  event.stopPropagation();
-
-  if (favorites.includes(id)) {
-    favorites = favorites.filter(f => f !== id);
-  } else {
-    favorites.push(id);
-  }
-
-  persist();
-  render();
-}
-
-/* OPEN LINK */
-
-function openLink(id) {
-  const link = links.find(l => l.id === id);
-  if (link && validUrl(link.url)) {
-    window.open(link.url, "_blank", "noopener,noreferrer");
-  }
-}
-
-/* THEME */
+/* =========================================
+   8. DARK / LIGHT THEME
+========================================= */
 
 function toggleTheme() {
-  const current = document.documentElement.getAttribute("data-theme");
+
+  const current = document.documentElement
+    .getAttribute("data-theme");
+
   const next = current === "dark" ? "light" : "dark";
 
-  document.documentElement.setAttribute("data-theme", next);
-  localStorage.setItem("opsTheme", next);
-}
-
-/* BACKUP */
-
-function exportData() {
-  const backup = {
-    links,
-    categories,
-    favorites
-  };
-
-  const blob = new Blob(
-    [JSON.stringify(backup, null, 2)],
-    { type: "application/json" }
+  document.documentElement.setAttribute(
+    "data-theme",
+    next
   );
 
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-
-  a.href = url;
-  a.download = "Operations_Hub_Backup.json";
-  a.click();
-
-  URL.revokeObjectURL(url);
 }
 
-/* INIT */
 
-const savedTheme = localStorage.getItem("opsTheme") || "light";
-document.documentElement.setAttribute("data-theme", savedTheme);
+/* =========================================
+   9. INITIALIZE DASHBOARD
+========================================= */
 
 render();
 
 </script>
+
 </body>
 </html>
